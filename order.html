@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Order from Umar Store</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#1A412F">
+<meta name="format-detection" content="telephone=no">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+Malayalam:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--g7:#1F4D36;--g8:#1A412F;--gold:#D9A404;--paper:#F8F4E9;--ink:#1d261f;--mute:#5d5a4a;--line:#d9cfb0;--wa:#25D366;--tab:0px;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.4 Manrope,"Noto Sans Malayalam",system-ui,sans-serif;touch-action:manipulation;overscroll-behavior-y:none;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+button,input,textarea{font:inherit;color:inherit}
+.ml{font-family:"Noto Sans Malayalam",Manrope,sans-serif;font-weight:400;color:var(--mute)}
+header{background:var(--g8);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 16px}
+header h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em}
+header p{margin:3px 0 0;font-size:14px;color:#cfe0d4;font-weight:500}
+.top{position:sticky;top:0;z-index:5;background:var(--paper);padding:12px 16px 8px;border-bottom:1px solid var(--line)}
+.search{width:100%;height:48px;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:0 14px;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:40px;padding:0 16px;border-radius:20px;border:1.5px solid var(--line);background:#fff;font-weight:700;color:var(--mute)}
+.chip.on{background:var(--g7);border-color:var(--g7);color:#fff}
+ul{list-style:none;margin:0;padding:12px 16px;display:grid;gap:10px}
+.row{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;min-width:0}
+.row.in{border-color:var(--g7);box-shadow:0 0 0 1px var(--g7) inset}
+.nm{font-weight:700;overflow-wrap:anywhere}
+.nm .ml{display:block;font-size:14px}
+.add{height:44px;min-width:76px;padding:0 16px;border-radius:12px;border:1.5px solid var(--g7);background:#fff;color:var(--g7);font-weight:800}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--g7);background:#fff;color:var(--g7);font-size:22px;font-weight:700;line-height:1}
+.step .q{min-width:62px;text-align:center;font-weight:800}
+.unit{grid-column:1/-1;display:flex;gap:6px}
+.unit button{flex:1;height:40px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700;color:var(--mute)}
+.unit button.on{background:#e4eddc;border-color:var(--g7);color:var(--g8)}
+.empty{text-align:center;color:var(--mute);padding:30px 16px}
+.other{margin:4px 16px 12px;padding:14px;border:1.5px dashed var(--line);border-radius:16px;background:#fffdf6}
+.other b{display:block;margin-bottom:8px}
+.other .r{display:flex;gap:8px}
+.other input{flex:1;min-width:0;height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:#fff;font-size:16px}
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:8;background:var(--g8);color:#fff;border-radius:18px;padding:10px 10px 10px 18px;display:none;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:560px;margin:0 auto;border:0;width:calc(100% - 24px);text-align:left}
+.bar.on{display:flex}
+.bar span{font-weight:800;font-size:17px}
+.bar i{font-style:normal;background:var(--gold);color:#241b00;border-radius:12px;padding:12px 18px;font-weight:800}
+.sheet{position:fixed;inset:0;z-index:20;background:var(--paper);display:none;flex-direction:column}
+.sheet.on{display:flex}
+.sh-top{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:#fff;border-bottom:1px solid var(--line)}
+.sh-top h2{margin:0;font-size:19px;flex:1}
+.x{width:44px;height:44px;border:0;background:none;font-size:26px;color:var(--mute)}
+.sh-body{flex:1;overflow-y:auto;padding:12px 16px}
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.li .d{border:0;background:none;color:#a5321d;font-weight:700;height:44px;padding:0 6px}
+.fld{display:block;margin:14px 0 0;font-weight:700}
+.fld input,.fld textarea{display:block;width:100%;margin-top:6px;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#fff;font-size:16px;font-weight:500}
+.fld textarea{min-height:78px;resize:vertical}
+.sh-act{padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+.send{width:100%;height:56px;border:0;border-radius:16px;background:var(--wa);color:#04210f;font-weight:800;font-size:17px}
+.send[disabled]{opacity:.45}
+.hint{margin:8px 0 0;text-align:center;font-size:13px;color:var(--mute)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><h1>Umar Store</h1><p>Choose what you need. We will get it ready for you.</p></header>
+<div class="top">
+  <input class="search" id="q" type="search" placeholder="Search items" aria-label="Search items" autocomplete="off">
+  <div class="chips" id="chips"></div>
+</div>
+<ul id="list"></ul>
+<div class="other"><b>Not in the list?</b><div class="r"><input id="oth" placeholder="Type the item name" autocomplete="off"><button class="add" id="othAdd" type="button">Add</button></div></div>
+<button class="bar" id="bar" type="button"><span id="barTxt"></span><i>Review order</i></button>
+
+<section class="sheet" id="sheet" aria-hidden="true" role="dialog" aria-label="Your order">
+  <div class="sh-top"><button class="x" id="back" type="button" aria-label="Back to items">&#8592;</button><h2>Your order</h2></div>
+  <div class="sh-body">
+    <div id="lines"></div>
+    <label class="fld">Your name<input id="cname" autocomplete="name" placeholder="Name"></label>
+    <label class="fld">Delivery address or note (optional)<textarea id="cnote" placeholder="House name, landmark, pickup time..."></textarea></label>
+  </div>
+  <div class="sh-act"><button class="send" id="send" type="button">Send order on WhatsApp</button><p class="hint">WhatsApp opens with your order ready. Tap send there.</p></div>
+</section>
+
+<script>
+const SHOP_PHONE='919895202574';
+const ITEMS=[["Tomato","തക്കാളി","Vegetables","w"],["Onion","ഉള്ളി","Vegetables","w"],["Potato","ഉരുളക്കിഴങ്ങ്","Vegetables","w"],["Carrot","കാരറ്റ്","Vegetables","w"],["Beans","ബീൻസ്","Vegetables","w"],["Cabbage","കാബേജ്","Vegetables","w"],["Cauliflower","കോളിഫ്ലവർ","Vegetables","w"],["Brinjal","വഴുതനങ്ങ","Vegetables","w"],["Cucumber","വെള്ളരിക്ക","Vegetables","w"],["Ladies Finger","വെണ്ടയ്ക്ക","Vegetables","w"],["Green Chilli","പച്ചമുളക്","Vegetables","w"],["Ginger","ഇഞ്ചി","Vegetables","w"],["Garlic","വെളുത്തുള്ളി","Vegetables","w"],["Beetroot","ബീറ്റ്റൂട്ട്","Vegetables","w"],["Pumpkin","മത്തങ്ങ","Vegetables","w"],["Drumstick","മുരിങ്ങക്കായ","Vegetables","w"],["Curry Leaves","കറിവേപ്പില","Vegetables","w"],["Coriander Leaves","മല്ലിയില","Vegetables","w"],["Banana","വാഴപ്പഴം","Fruits","w"],["Apple","ആപ്പിൾ","Fruits","w"],["Orange","ഓറഞ്ച്","Fruits","w"],["Grapes","മുന്തിരി","Fruits","w"],["Watermelon","തണ്ണിമത്തൻ","Fruits","w"],["Pineapple","കൈതച്ചക്ക","Fruits","w"],["Papaya","പപ്പായ","Fruits","w"],["Mango","മാങ്ങ","Fruits","w"],["Pomegranate","മാതളനാരങ്ങ","Fruits","w"],["Guava","പേരയ്ക്ക","Fruits","w"],["Sapota (Chikoo)","ചിക്കു","Fruits","w"],["Rice (Matta)","മട്ട അരി","Groceries","w"],["Sugar","പഞ്ചസാര","Groceries","w"],["Toor Dal","തുവര പരിപ്പ്","Groceries","w"],["Moong Dal","ചെറുപയർ പരിപ്പ്","Groceries","w"],["Chana Dal","കടലപ്പരിപ്പ്","Groceries","w"],["Wheat Flour (Atta)","ഗോതമ്പ് പൊടി","Groceries","w"],["Rava / Sooji","റവ","Groceries","w"],["Salt","ഉപ്പ്","Groceries","w"],["Tea Powder","ചായപ്പൊടി","Groceries","w"],["Coffee Powder","കാപ്പിപ്പൊടി","Groceries","w"],["Coconut Oil","വെളിച്ചെണ്ണ","Groceries","w"],["Sunflower Oil","സൺഫ്ലവർ ഓയിൽ","Groceries","w"],["Red Chilli Powder","മുളകുപൊടി","Groceries","w"],["Turmeric Powder","മഞ്ഞൾപ്പൊടി","Groceries","w"],["Coriander Powder","മല്ലിപ്പൊടി","Groceries","w"],["Poha (Beaten Rice)","അവൽ","Groceries","w"],["Jaggery","ശർക്കര","Groceries","w"],["Bread Loaf","ബ്രെഡ്","Bakery","u"],["Rusk Pack","റസ്ക്","Bakery","u"],["Bun","ബൺ","Bakery","u"],["Cake Slice","കേക്ക്","Bakery","u"],["Biscuit Pack","ബിസ്കറ്റ്","Bakery","u"],["Notebook 100pg","നോട്ട്ബുക്ക്","Stationery","u"],["Ball Pen","പേന","Stationery","u"],["Pencil","പെൻസിൽ","Stationery","u"],["Eraser","റബ്ബർ","Stationery","u"],["A4 Paper Pack","എ4 പേപ്പർ","Stationery","u"],["Gum Bottle","പശ","Stationery","u"],["Ash Gourd","കുമ്പളങ്ങ","Vegetables","w"],["Snake Gourd","പടവലങ്ങ","Vegetables","w"],["Bitter Gourd","പാവയ്ക്ക","Vegetables","w"],["Long Beans","പയർ","Vegetables","w"],["Ivy Gourd","കോവയ്ക്ക","Vegetables","w"],["Capsicum","കാപ്സിക്കം","Vegetables","w"],["Elephant Yam","ചേന","Vegetables","w"],["Tapioca","കപ്പ","Vegetables","w"],["Sweet Potato","മധുരക്കിഴങ്ങ്","Vegetables","w"],["Colocasia","ചേമ്പ്","Vegetables","w"],["Chayote (Chow Chow)","ചൗചൗ","Vegetables","w"],["Small Onion (Shallots)","ചെറിയ ഉള്ളി","Vegetables","w"],["Spring Onion","സ്പ്രിങ് ഒനിയൻ","Vegetables","w"],["Raw Banana (Plantain)","ഏത്തക്കായ","Vegetables","w"],["Raw Mango","പച്ചമാങ്ങ","Vegetables","w"],["Lemon","നാരങ്ങ","Vegetables","w"],["Mushroom","കൂൺ","Vegetables","u"],["Nendran Banana","ഏത്തപ്പഴം","Fruits","w"],["Sweet Lime (Mosambi)","മുസമ്പി","Fruits","w"],["Dates","ഈത്തപ്പഴം","Fruits","w"],["Custard Apple","സീതപ്പഴം","Fruits","w"],["Cashew Nuts","കശുവണ്ടി","Groceries","w"],["Almonds","ബദാം","Groceries","w"],["Raisins","ഉണക്കമുന്തിരി","Groceries","w"],["Cardamom","ഏലക്ക","Groceries","w"],["Cloves","ഗ്രാമ്പൂ","Groceries","w"],["Cinnamon","കറുവപ്പട്ട","Groceries","w"],["Black Pepper","കുരുമുളക്","Groceries","w"],["Cumin","ജീരകം","Groceries","w"],["Fennel","പെരുഞ്ചീരകം","Groceries","w"],["Mustard Seeds","കടുക്","Groceries","w"],["Fenugreek","ഉലുവ","Groceries","w"],["Tamarind","പുളി","Groceries","w"],["Dry Red Chilli","വറ്റൽമുളക്","Groceries","w"],["Bay Leaf","കറുവയില","Groceries","w"],["Green Gram (Cherupayar)","ചെറുപയർ","Groceries","w"],["Chickpeas (Kadala)","കടല","Groceries","w"],["Urad Dal","ഉഴുന്ന്","Groceries","w"],["Masoor Dal","മസൂർ പരിപ്പ്","Groceries","w"],["Raw Rice (Pachari)","പച്ചരി","Groceries","w"],["Jeerakasala Rice","ജീരകശാല അരി","Groceries","w"],["Maida","മൈദ","Groceries","w"],["Rice Flour","അരിപ്പൊടി","Groceries","w"],["Puttu Podi","പുട്ടുപൊടി","Groceries","w"],["Vermicelli (Semiya)","സേമിയ","Groceries","w"],["Dried Coconut (Copra)","കൊപ്ര","Groceries","w"],["Gingelly Oil","എള്ളെണ്ണ","Groceries","w"],["Eastern Chilli Powder","ഈസ്റ്റേൺ മുളകുപൊടി","Groceries","u"],["Eastern Kashmiri Chilli Powder","ഈസ്റ്റേൺ കാശ്മീരി മുളകുപൊടി","Groceries","u"],["Eastern Garam Masala","ഈസ്റ്റേൺ ഗരം മസാല","Groceries","u"],["Eastern Sambar Powder","ഈസ്റ്റേൺ സാമ്പാർ പൊടി","Groceries","u"],["Eastern Meat Masala","ഈസ്റ്റേൺ മീറ്റ് മസാല","Groceries","u"],["Eastern Chicken Masala","ഈസ്റ്റേൺ ചിക്കൻ മസാല","Groceries","u"],["Eastern Mutton Masala","ഈസ്റ്റേൺ മട്ടൻ മസാല","Groceries","u"],["Eastern Biryani Masala","ഈസ്റ്റേൺ ബിരിയാണി മസാല","Groceries","u"],["Eastern Fish Masala","ഈസ്റ്റേൺ ഫിഷ് മസാല","Groceries","u"],["Mangala Pepper Powder","മംഗള കുരുമുളകുപൊടി","Groceries","u"],["Bakers Custard Powder","ബേക്കേഴ്സ് കസ്റ്റാർഡ് പൗഡർ","Groceries","u"],["Bakers Corn Flour","ബേക്കേഴ്സ് കോൺ ഫ്ലോർ","Groceries","u"],["Bakers Baking Powder","ബേക്കേഴ്സ് ബേക്കിംഗ് പൗഡർ","Groceries","u"],["Bakers Baking Soda","ബേക്കേഴ്സ് ബേക്കിംഗ് സോഡ","Groceries","u"],["Bakers Gelatin","ബേക്കേഴ്സ് ജലാറ്റിൻ","Groceries","u"],["Bakers Dry Yeast","ബേക്കേഴ്സ് ഡ്രൈ യീസ്റ്റ്","Groceries","u"],["Bakers China Grass","ബേക്കേഴ്സ് ചൈന ഗ്രാസ്","Groceries","u"],["Bakers Mandi Masala","ബേക്കേഴ്സ് മന്തി മസാല","Groceries","u"],["Kasuri Methi","കസൂരി മേത്തി","Groceries","u"],["Tomato Ketchup","ടൊമാറ്റോ കെച്ചപ്പ്","Groceries","u"],["Soy Sauce","സോയ സോസ്","Groceries","u"],["Green Chilli Sauce","ഗ്രീൻ ചില്ലി സോസ്","Groceries","u"],["Red Chilli Sauce","റെഡ് ചില്ലി സോസ്","Groceries","u"],["Ginger Garlic Paste","ഇഞ്ചി വെളുത്തുള്ളി പേസ്റ്റ്","Groceries","u"],["Lime Pickle","നാരങ്ങ അച്ചാർ","Groceries","u"],["Papad","പപ്പടം","Groceries","u"],["Aachi Pani Puri Kit","ആച്ചി പാനി പൂരി കിറ്റ്","Groceries","u"],["Brown Bread","ബ്രൗൺ ബ്രെഡ്","Bakery","u"],["Chapathi (Packet)","ചപ്പാത്തി","Bakery","u"],["Brownie Cake","ബ്രൗണി കേക്ക്","Biscuits & Snacks","u"],["Fudge Cake","ഫഡ്ജ് കേക്ക്","Biscuits & Snacks","u"],["Parle-G","പാർലെ-ജി","Biscuits & Snacks","u"],["Good Day Cashew","ഗുഡ് ഡേ കാഷ്യു","Biscuits & Snacks","u"],["Britannia Nice Time","ബ്രിട്ടാനിയ നൈസ്","Biscuits & Snacks","u"],["Britannia Bourbon","ബ്രിട്ടാനിയ ബർബൺ","Biscuits & Snacks","u"],["Britannia 50-50","ബ്രിട്ടാനിയ 50-50","Biscuits & Snacks","u"],["Britannia Milk Bikis","മിൽക്ക് ബിക്കീസ്","Biscuits & Snacks","u"],["Britannia Toastea","ടോസ്റ്റീ","Biscuits & Snacks","u"],["Krackjack","ക്രാക്ജാക്ക്","Biscuits & Snacks","u"],["Craze Cardamom Fresh","ക്രേസ് ഏലക്ക ബിസ്കറ്റ്","Biscuits & Snacks","u"],["FitBite Digestive","ഫിറ്റ്ബൈറ്റ് ഡൈജസ്റ്റീവ്","Biscuits & Snacks","u"],["Oreo","ഓറിയോ","Biscuits & Snacks","u"],["Malkist Cheese","മാൽകിസ്റ്റ് ചീസ്","Biscuits & Snacks","u"],["Dark Fantasy Choco Fills","ഡാർക്ക് ഫാന്റസി","Biscuits & Snacks","u"],["Hide & Seek","ഹൈഡ് ആൻഡ് സീക്ക്","Biscuits & Snacks","u"],["Lotus Biscoff","ലോട്ടസ് ബിസ്കോഫ്","Biscuits & Snacks","u"],["20-20 Cashew Cookies","20-20 കുക്കീസ്","Biscuits & Snacks","u"],["Maggi Noodles","മാഗി നൂഡിൽസ്","Biscuits & Snacks","u"],["Yippee Noodles","യിപ്പീ നൂഡിൽസ്","Biscuits & Snacks","u"],["Act II Popcorn","ആക്ട് 2 പോപ്കോൺ","Biscuits & Snacks","u"],["Potata Crunch","പൊട്ടറ്റോ ചിപ്സ്","Biscuits & Snacks","u"],["Banana Chips","ഏത്തയ്ക്ക ചിപ്സ്","Biscuits & Snacks","w"],["Mixture (Loose)","മിക്സ്ചർ","Biscuits & Snacks","w"],["Dairy Milk (Small)","ഡയറി മിൽക്ക്","Chocolates & Sweets","u"],["Dairy Milk (Large)","ഡയറി മിൽക്ക് വലുത്","Chocolates & Sweets","u"],["Dairy Milk Silk","ഡയറി മിൽക്ക് സിൽക്ക്","Chocolates & Sweets","u"],["KitKat","കിറ്റ്കാറ്റ്","Chocolates & Sweets","u"],["Snickers","സ്നിക്കേഴ്സ്","Chocolates & Sweets","u"],["Milky Bar","മിൽക്കി ബാർ","Chocolates & Sweets","u"],["5 Star","ഫൈവ് സ്റ്റാർ","Chocolates & Sweets","u"],["Gems","ജെംസ്","Chocolates & Sweets","u"],["Munch","മഞ്ച്","Chocolates & Sweets","u"],["Perk","പെർക്ക്","Chocolates & Sweets","u"],["Chupa Chups","ചുപ്പ ചുപ്സ്","Chocolates & Sweets","u"],["Centerfruit","സെന്റർ ഫ്രൂട്ട്","Chocolates & Sweets","u"],["Happydent White","ഹാപ്പിഡെന്റ് വൈറ്റ്","Chocolates & Sweets","u"],["Vicks Cough Drops","വിക്സ് മിഠായി","Chocolates & Sweets","u"],["Pudding Candy","പുഡ്ഡിംഗ് മിഠായി","Chocolates & Sweets","u"],["Sprite (2 L)","സ്പ്രൈറ്റ് (2 ലിറ്റർ)","Beverages","u"],["Mountain Dew (2 L)","മൗണ്ടൻ ഡ്യൂ (2 ലിറ്റർ)","Beverages","u"],["7Up (2 L)","സെവൻ അപ്പ് (2 ലിറ്റർ)","Beverages","u"],["Pepsi (750 ml)","പെപ്സി","Beverages","u"],["Mirinda (750 ml)","മിരിൻഡ","Beverages","u"],["Slice Mango","സ്ലൈസ് മാങ്ങ","Beverages","u"],["Tropicana Frutz","ട്രോപ്പിക്കാന ഫ്രൂട്ട്സ്","Beverages","u"],["Appy Fizz","ആപ്പി ഫിസ്","Beverages","u"],["Nimbooz","നിംബൂസ്","Beverages","u"],["Lehar Soda","ലഹർ സോഡ","Beverages","u"],["Energy Drink","എനർജി ഡ്രിങ്ക്","Beverages","u"],["Drinking Water (1 L)","കുടിവെള്ളം","Beverages","u"],["Nannari Syrup","നന്നാരി സർബത്ത്","Beverages","u"],["Mango Squash","മാങ്ങ സ്ക്വാഷ്","Beverages","u"],["Orange Squash","ഓറഞ്ച് സ്ക്വാഷ്","Beverages","u"],["Tender Coconut Water","ഇളനീർ","Beverages","u"],["Smoodh Milkshake","മിൽക്ക്ഷേക്ക്","Beverages","u"],["Bru Coffee Sachet","ബ്രൂ കാപ്പി","Beverages","u"],["Milma Milk (500 ml)","മിൽമ പാൽ","Dairy","u"],["Chirutharam Milk (500 ml)","ചിരുതാരം പാൽ","Dairy","u"],["Nandini Milk (500 ml)","നന്ദിനി പാൽ","Dairy","u"],["Milma Curd","മിൽമ തൈര്","Dairy","u"],["Nandini Curd","നന്ദിനി തൈര്","Dairy","u"],["Milma Sambharam","മിൽമ സംഭാരം","Dairy","u"],["Milma Ghee","മിൽമ നെയ്യ്","Dairy","u"],["Amul Butter (100 g)","അമുൽ ബട്ടർ","Dairy","u"],["Milky Mist Butter (100 g)","മിൽക്കി മിസ്റ്റ് ബട്ടർ","Dairy","u"],["Amul Fresh Cream (200 ml)","അമുൽ ഫ്രഷ് ക്രീം","Dairy","u"],["Milky Mist Fresh Cream (200 ml)","മിൽക്കി മിസ്റ്റ് ഫ്രഷ് ക്രീം","Dairy","u"],["Amul Whipping Cream (250 ml)","അമുൽ വിപ്പിംഗ് ക്രീം","Dairy","u"],["Milky Mist Whipping Cream (250 ml)","മിൽക്കി മിസ്റ്റ് വിപ്പിംഗ് ക്രീം","Dairy","u"],["Amul Cheese Slices","അമുൽ ചീസ് സ്ലൈസ്","Dairy","u"],["Amul Cheese Block (200 g)","അമുൽ ചീസ്","Dairy","u"],["Milky Mist Mozzarella Cheese (200 g)","മിൽക്കി മിസ്റ്റ് മൊസറെല്ല ചീസ്","Dairy","u"],["Milky Mist Paneer (200 g)","മിൽക്കി മിസ്റ്റ് പനീർ","Dairy","u"],["Milkmaid Condensed Milk (400 g)","മിൽക്ക്മെയ്ഡ് കണ്ടൻസ്ഡ് മിൽക്ക്","Dairy","u"],["Eggs","മുട്ട","Dairy","u"],["Vim Dishwash Gel","വിം ഡിഷ്‌വാഷ് ജെൽ","Household","u"],["Exo Dishwash Bar","എക്സോ ഡിഷ്‌വാഷ് ബാർ","Household","u"],["Surf Excel (1 kg)","സർഫ് എക്സൽ","Household","u"],["Tide (1 kg)","ടൈഡ്","Household","u"],["Wheel (1 kg)","വീൽ","Household","u"],["Ariel (1 kg)","ഏരിയൽ","Household","u"],["Comfort Fabric Conditioner","കംഫർട്ട്","Household","u"],["Ujala Liquid Blue","ഉജാല","Household","u"],["Harpic Toilet Cleaner","ഹാർപിക്","Household","u"],["Domex","ഡൊമെക്സ്","Household","u"],["Lizol Floor Cleaner","ലിസോൾ","Household","u"],["Dettol Antiseptic Liquid","ഡെറ്റോൾ","Household","u"],["Hit Spray (Small)","ഹിറ്റ്","Household","u"],["Camphor (Karpooram)","കർപ്പൂരം","Household","u"],["Candle","മെഴുകുതിരി","Household","u"],["Matchbox","തീപ്പെട്ടി","Household","u"],["Scrubber","സ്ക്രബ്ബർ","Household","u"],["Surf Excel Sachet","സർഫ് എക്സൽ സാഷെ","Household","u"],["Ariel Sachet","ഏരിയൽ സാഷെ","Household","u"],["Comfort Sachet","കംഫർട്ട് സാഷെ","Household","u"],["Odonil Air Freshener","ഒഡോണിൽ","Household","u"],["Colgate Toothpaste (Small)","കോൾഗേറ്റ് ടൂത്ത്പേസ്റ്റ്","Personal Care","u"],["Close Up (Small)","ക്ലോസ് അപ്പ്","Personal Care","u"],["Dabur Red Toothpaste (Small)","ഡാബർ റെഡ്","Personal Care","u"],["Dabur Herbal Toothpaste","ഡാബർ ഹെർബൽ","Personal Care","u"],["Pepsodent (Small)","പെപ്സോഡന്റ്","Personal Care","u"],["Sensodyne","സെൻസോഡൈൻ","Personal Care","u"],["KP Namboodiri's Herbal Toothpaste","കെ.പി. നമ്പൂതിരീസ് ടൂത്ത്പേസ്റ്റ്","Personal Care","u"],["Cibaca Toothpaste","സിബാക്ക","Personal Care","u"],["Toothbrush","ടൂത്ത് ബ്രഷ്","Personal Care","u"],["Pears Soap","പിയേഴ്സ് സോപ്പ്","Personal Care","u"],["Dove Soap","ഡവ് സോപ്പ്","Personal Care","u"],["Medimix Soap","മെഡിമിക്സ് സോപ്പ്","Personal Care","u"],["Lux Soap","ലക്സ് സോപ്പ്","Personal Care","u"],["Vivel Soap","വിവെൽ സോപ്പ്","Personal Care","u"],["Cutee Soap","ക്യൂട്ടി സോപ്പ്","Personal Care","u"],["Santoor Soap","സന്തൂർ സോപ്പ്","Personal Care","u"],["Washing Soap (Bar)","അലക്ക് സോപ്പ്","Personal Care","u"],["Parachute Coconut Oil (Small)","പാരച്യൂട്ട് വെളിച്ചെണ്ണ","Personal Care","u"],["Dabur Amla Hair Oil","ഡാബർ ആംല ഹെയർ ഓയിൽ","Personal Care","u"],["Navratna Oil","നവരത്ന ഓയിൽ","Personal Care","u"],["Clinic Plus Shampoo Sachet","ക്ലിനിക് പ്ലസ് ഷാംപൂ","Personal Care","u"],["Head & Shoulders Sachet","ഹെഡ് ആൻഡ് ഷോൾഡേഴ്സ്","Personal Care","u"],["Sunsilk Sachet","സൺസിൽക്ക്","Personal Care","u"],["Pampers Diaper","പാമ്പേഴ്സ്","Personal Care","u"],["Gillette Guard Razor","ഗില്ലറ്റ് റേസർ","Personal Care","u"],["Noorjahan Rice","നൂർജഹാൻ അരി","Groceries","w"],["Ponni Rice","പൊന്നി അരി","Groceries","w"],["Kuruva Rice (White)","കുറുവ അരി (വെള്ള)","Groceries","w"],["Kuruva Rice (Yellow)","കുറുവ അരി (മഞ്ഞ)","Groceries","w"],["Mandhi Rice Gold","മന്തി റൈസ് ഗോൾഡ്","Groceries","w"],["Mandhi Rice White","മന്തി റൈസ് വൈറ്റ്","Groceries","w"],["Shiva Rice","ശിവ അരി","Groceries","w"],["Double Rose Biryani Rice","ഡബിൾ റോസ് ബിരിയാണി അരി","Groceries","w"],["Bullet Biryani Rice","ബുള്ളറ്റ് ബിരിയാണി അരി","Groceries","w"],["Nikah Biryani Rice","നിക്കാഹ് ബിരിയാണി അരി","Groceries","w"],["Ashraf Biryani Rice","അഷ്റഫ് ബിരിയാണി അരി","Groceries","w"],["AA Rice","എ.എ. അരി","Groceries","w"],["Ruby Palm Oil","റൂബി പാം ഓയിൽ","Groceries","u"],["Ruchi Palm Oil","രുചി പാം ഓയിൽ","Groceries","u"],["Nice Pathiri Podi (1 kg)","നൈസ് പത്തിരിപ്പൊടി","Groceries","u"],["Nice Ney Pathiri Podi (1 kg)","നൈസ് നെയ്പത്തിരി പൊടി","Groceries","u"],["Nice Puttu Podi (1 kg)","നൈസ് പുട്ടുപൊടി","Groceries","u"],["Ajmi Puttu Podi (1 kg)","അജ്മി പുട്ടുപൊടി","Groceries","u"],["Nabees Pathiri Powder (1 kg)","നബീസ് പത്തിരിപ്പൊടി","Groceries","u"],["Aashirvaad Atta (5 kg)","ആശീർവാദ് ഗോതമ്പ് പൊടി","Groceries","u"],["Elite Wheat Powder (5 kg)","എലൈറ്റ് ഗോതമ്പ് പൊടി","Groceries","u"],["Arun Ice Cream","അരുൺ ഐസ്ക്രീം","Ice Cream","u"],["Joy Ice Cream","ജോയ് ഐസ്ക്രീം","Ice Cream","u"],["Mercylis Ice Cream","മെഴ്സിലിസ് ഐസ്ക്രീം","Ice Cream","u"],["Pepsi (2 L)","പെപ്സി (2 ലിറ്റർ)","Beverages","u"],["Pepsi (300 ml)","പെപ്സി (300 മില്ലി)","Beverages","u"],["Pepsi Black","പെപ്സി ബ്ലാക്ക്","Beverages","u"],["7Up (750 ml)","സെവൻ അപ്പ് (750 മില്ലി)","Beverages","u"],["Mountain Dew (750 ml)","മൗണ്ടൻ ഡ്യൂ (750 മില്ലി)","Beverages","u"],["Mirinda (2 L)","മിരിൻഡ (2 ലിറ്റർ)","Beverages","u"],["Sting Energy Drink","സ്റ്റിംഗ് എനർജി ഡ്രിങ്ക്","Beverages","u"],["Gatorade","ഗറ്റോറേഡ്","Beverages","u"],["Aquafina Water (1 L)","അക്വാഫിന കുടിവെള്ളം","Beverages","u"],["Lipton Ice Tea","ലിപ്റ്റൺ ഐസ് ടീ","Beverages","u"],["Evervess Soda","എവർവെസ് സോഡ","Beverages","u"],["Tropicana Apple Juice","ട്രോപ്പിക്കാന ആപ്പിൾ ജ്യൂസ്","Beverages","u"],["Tropicana Guava Juice","ട്രോപ്പിക്കാന പേരയ്ക്ക ജ്യൂസ്","Beverages","u"],["Tropicana Litchi Juice","ട്രോപ്പിക്കാന ലിച്ചി ജ്യൂസ്","Beverages","u"],["Appy Apple Juice","ആപ്പി ആപ്പിൾ ജ്യൂസ്","Beverages","u"],["B Fizz","ബി ഫിസ്","Beverages","u"],["Red Bull","റെഡ് ബുൾ","Beverages","u"],["Whisper Pads","വിസ്പർ പാഡ്","Personal Care","u"],["Stayfree Pads","സ്റ്റേഫ്രീ പാഡ്","Personal Care","u"],["Teddy Baby Diaper","ടെഡ്ഡി ബേബി ഡയപ്പർ","Personal Care","u"],["Lay's Classic Salted","ലെയ്സ് ക്ലാസിക് സാൾട്ടഡ്","Biscuits & Snacks","u"],["Lay's Magic Masala","ലെയ്സ് മാജിക് മസാല","Biscuits & Snacks","u"],["Lay's Spanish Tomato Tango","ലെയ്സ് ടൊമാറ്റോ ടാംഗോ","Biscuits & Snacks","u"],["Lay's Cream & Onion","ലെയ്സ് ക്രീം ആൻഡ് ഒനിയൻ","Biscuits & Snacks","u"],["Lay's Sizzlin Hot","ലെയ്സ് സിസ്ലിൻ ഹോട്ട്","Biscuits & Snacks","u"],["Bingo Masala Massacre","ബിംഗോ മസാല മാസക്കർ","Biscuits & Snacks","u"],["Bingo Thrilling Tomato","ബിംഗോ ത്രില്ലിംഗ് ടൊമാറ്റോ","Biscuits & Snacks","u"],["Bingo Cream & Onion","ബിംഗോ ക്രീം ആൻഡ് ഒനിയൻ","Biscuits & Snacks","u"],["Qatar Pappi Corn Curls","ഖത്തർ പാപ്പി കോൺ കേൾസ്","Biscuits & Snacks","u"],["Crax Curls","ക്രാക്സ് കേൾസ്","Biscuits & Snacks","u"],["Crax Fritts","ക്രാക്സ് ഫ്രിറ്റ്സ്","Biscuits & Snacks","u"],["Crax Corn Rings","ക്രാക്സ് കോൺ റിംഗ്സ്","Biscuits & Snacks","u"],["Kurkure Masala Munch","കുർകുറെ മസാല മഞ്ച്","Biscuits & Snacks","u"],["Kurkure Puffcorn","കുർകുറെ പഫ്കോൺ","Biscuits & Snacks","u"],["Spot On Fire Shots","സ്പോട്ട് ഓൺ ഫയർ ഷോട്ട്സ്","Biscuits & Snacks","u"],["Spot On Chanda Mama","സ്പോട്ട് ഓൺ ചന്ദാമാമ","Biscuits & Snacks","u"],["Spot On Veg Biryani Snack","സ്പോട്ട് ഓൺ വെജ് ബിരിയാണി","Biscuits & Snacks","u"],["OK Corn Rings","ഓകെ കോൺ റിംഗ്സ്","Biscuits & Snacks","u"],["Kellogg's Corn Flakes","കെല്ലോഗ്സ് കോൺ ഫ്ലേക്സ്","Biscuits & Snacks","u"],["Winkies Mini Swiss Roll","വിങ്കീസ് മിനി സ്വിസ് റോൾ","Biscuits & Snacks","u"],["Winkies Love Bite","വിങ്കീസ് ലവ് ബൈറ്റ്","Biscuits & Snacks","u"],["Wafer Rolls","വേഫർ റോൾ","Biscuits & Snacks","u"],["Groundnut (Peanut)","നിലക്കടല","Groceries","w"],["Kinder Joy","കിൻഡർ ജോയ്","Chocolates & Sweets","u"],["Kopiko Coffee Candy","കൊപ്പിക്കോ മിഠായി","Chocolates & Sweets","u"],["Tutti Frutti","ടൂട്ടി ഫ്രൂട്ടി","Groceries","u"],["Elite Chakki Atta (2 kg)","എലൈറ്റ് ചക്കി ആട്ട (2 കിലോ)","Groceries","u"],["Elite Bansi Rava","എലൈറ്റ് ബൻസി റവ","Groceries","u"],["Honey","തേൻ","Groceries","u"],["Brooke Bond Red Label Tea Dust","റെഡ് ലേബൽ ചായപ്പൊടി","Groceries","u"],["AVT Premium Supreme Tea","എ.വി.ടി. സുപ്രീം ചായപ്പൊടി","Groceries","u"],["Kannan Devan Tea","കണ്ണൻ ദേവൻ ചായപ്പൊടി","Groceries","u"],["Good Life Milk (200 ml)","ഗുഡ് ലൈഫ് പാൽ","Dairy","u"],["Frooti","ഫ്രൂട്ടി","Beverages","u"],["Leo Rose Syrup","ലിയോ റോസ് സിറപ്പ്","Beverages","u"],["Leo Drinking Water (1 L)","ലിയോ കുടിവെള്ളം","Beverages","u"],["Surf Excel Matic Liquid","സർഫ് എക്സൽ മാറ്റിക് ലിക്വിഡ്","Household","u"],["Nexo Matic Liquid","നെക്സോ മാറ്റിക് ലിക്വിഡ്","Household","u"],["Henko Matic Liquid","ഹെങ്കോ മാറ്റിക് ലിക്വിഡ്","Household","u"],["Vim Squeeze Pouch","വിം സ്ക്വീസ് പൗച്ച്","Household","u"],["Hup Dishwash Liquid","ഹൂപ്പ് ഡിഷ്‌വാഷ് ലിക്വിഡ്","Household","u"],["Dr. Swachh Cleaner","ഡോ. സ്വച്ഛ് ക്ലീനർ","Household","u"],["Terol G Grease Remover","ടെറോൾ ജി","Household","u"],["Godrej Xpress Hair Colour","ഗോദ്റെജ് എക്സ്പ്രസ് ഹെയർ കളർ","Personal Care","u"],["Salad Cucumber (Kakkiri)","കക്കിരി","Vegetables","w"],["Njalipoovan Banana","ഞാലിപ്പൂവൻ പഴം","Fruits","w"],["Poovan Banana","പൂവൻ പഴം","Fruits","w"],["Robusta Banana","റോബസ്റ്റ പഴം","Fruits","w"],["Pear","പിയർ","Fruits","w"],["Coconut","തേങ്ങ","Groceries","u"]].map(a=>({name:a[0],ml:a[1],cat:a[2],t:a[3]}));
+const CATS=['All'].concat(["Vegetables","Fruits","Groceries","Bakery","Stationery","Biscuits & Snacks","Chocolates & Sweets","Beverages","Dairy","Household","Personal Care","Ice Cream"]);
+const LS='umar_order_v1', LSC='umar_order_cust_v1';
+let cat='All', query='', order=[]; // {name,ml,t,qty,unit}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function ld(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const saved=ld(LS); if(Array.isArray(saved)) order=saved.filter(o=>o&&o.name&&o.qty>0);
+const cust=ld(LSC)||{}; $('cname').value=cust.name||''; $('cnote').value=cust.note||'';
+function save(){sv(LS,order)}
+const find=n=>order.find(o=>o.name===n);
+const stepOf=o=>o.t==='u'?1:(o.unit==='g'?100:0.5);
+const fmt=o=>o.t==='u'?o.qty+' pcs':(o.qty+' '+o.unit);
+function tidy(n){return Math.round(n*1000)/1000}
+function renderChips(){$('chips').innerHTML=CATS.map(c=>`<button type="button" class="chip${c===cat?' on':''}" data-c="${c}">${c}</button>`).join('')}
+function rowHtml(it){
+  const o=find(it.name);
+  const nm=`<div class="nm">${esc(it.name)}${it.ml?`<span class="ml">(${esc(it.ml)})</span>`:''}</div>`;
+  if(!o) return `<li class="row" data-n="${esc(it.name)}">${nm}<button class="add" type="button" data-a="add">Add</button></li>`;
+  return `<li class="row in" data-n="${esc(it.name)}">${nm}
+   <div class="step"><button type="button" data-a="dec" aria-label="Less ${esc(it.name)}">&minus;</button><span class="q">${esc(fmt(o))}</span><button type="button" data-a="inc" aria-label="More ${esc(it.name)}">+</button></div>
+   ${it.t==='w'?`<div class="unit"><button type="button" data-a="kg" class="${o.unit==='kg'?'on':''}">kg</button><button type="button" data-a="g" class="${o.unit==='g'?'on':''}">grams</button></div>`:''}</li>`;
+}
+function renderList(){
+  const q=query.trim().toLowerCase();
+  const rows=ITEMS.filter(i=>(cat==='All'||i.cat===cat)&&(!q||(i.name+' '+i.ml).toLowerCase().includes(q)));
+  $('list').innerHTML=rows.length?rows.map(rowHtml).join(''):'<li class="empty">No match. Type the name in "Not in the list?" below and add it.</li>';
+}
+function renderBar(){
+  const n=order.length;$('bar').classList.toggle('on',n>0&&!$('sheet').classList.contains('on'));
+  $('barTxt').textContent=n+(n===1?' item':' items');
+}
+function refresh(){save();renderList();renderBar();if($('sheet').classList.contains('on'))renderLines()}
+function add(it){order.push({name:it.name,ml:it.ml||'',t:it.t,qty:it.t==='u'?1:1,unit:'kg'});try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}}
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const n=b.closest('.row').dataset.n, it=ITEMS.find(i=>i.name===n); let o=find(n);
+  const a=b.dataset.a;
+  if(a==='add'&&!o)add(it);
+  else if(o){
+    if(a==='inc')o.qty=tidy(o.qty+stepOf(o));
+    else if(a==='dec'){o.qty=tidy(o.qty-stepOf(o));if(o.qty<=0)order=order.filter(x=>x!==o)}
+    else if(a==='g'&&o.unit!=='g'){o.unit='g';o.qty=Math.round(o.qty*1000)}
+    else if(a==='kg'&&o.unit!=='kg'){o.unit='kg';o.qty=tidy(o.qty/1000)||1}
+  }
+  refresh();
+});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;renderChips();renderList()});
+$('q').addEventListener('input',e=>{query=e.target.value;renderList()});
+function addOther(){
+  const v=$('oth').value.trim().replace(/\s+/g,' ');if(!v)return;
+  const ex=order.find(o=>o.name.toLowerCase()===v.toLowerCase());
+  if(!ex)order.push({name:v,ml:'',t:'o',qty:1,unit:'kg',custom:true});
+  $('oth').value='';refresh();openSheet();
+}
+$('othAdd').addEventListener('click',addOther);
+$('oth').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addOther()}});
+/* ---- order sheet + back button ---- */
+let pushed=false,ign=0;
+function renderLines(){
+  if(!order.length){$('lines').innerHTML='<p class="empty">Your order is empty.</p>';$('send').disabled=true;return}
+  $('send').disabled=false;
+  $('lines').innerHTML=order.map((o,i)=>`<div class="li"><div class="nm">${esc(o.name)}${o.ml?`<span class="ml">(${esc(o.ml)})</span>`:''}</div>
+   ${o.t==='o'?`<div class="step"><button type="button" data-i="${i}" data-a="dec" aria-label="Less">&minus;</button><span class="q">${o.qty}</span><button type="button" data-i="${i}" data-a="inc" aria-label="More">+</button></div>`:`<span class="q" style="font-weight:800">${esc(fmt(o))}</span>`}
+   <button class="d" type="button" data-i="${i}" data-a="del" aria-label="Remove ${esc(o.name)}">Remove</button></div>`).join('');
+}
+$('lines').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;const o=order[+b.dataset.i];if(!o)return;
+  if(b.dataset.a==='del')order.splice(+b.dataset.i,1);
+  else if(b.dataset.a==='inc')o.qty++;
+  else if(b.dataset.a==='dec'){o.qty--;if(o.qty<1)order.splice(+b.dataset.i,1)}
+  if(!order.length)closeSheet();
+  refresh();
+});
+function openSheet(){
+  if(!order.length)return;
+  $('sheet').classList.add('on');$('sheet').setAttribute('aria-hidden','false');
+  if(!pushed){pushed=true;try{history.pushState({s:1},'')}catch(e){}}
+  renderLines();renderBar();
+}
+function hide(){$('sheet').classList.remove('on');$('sheet').setAttribute('aria-hidden','true');renderBar()}
+function closeSheet(){hide();if(pushed){pushed=false;ign++;try{history.back()}catch(e){ign--}}}
+window.addEventListener('popstate',()=>{if(ign>0){ign--;return}if(pushed){pushed=false;hide()}});
+$('bar').addEventListener('click',openSheet);$('back').addEventListener('click',closeSheet);
+function saveCust(){sv(LSC,{name:$('cname').value.trim(),note:$('cnote').value.trim()})}
+$('cname').addEventListener('input',saveCust);$('cnote').addEventListener('input',saveCust);
+$('send').addEventListener('click',()=>{
+  if(!order.length)return;saveCust();
+  const name=$('cname').value.trim(),note=$('cnote').value.trim();
+  const lines=order.map((o,i)=>`${i+1}. ${o.name}${o.ml?' ('+o.ml+')':''} - ${o.t==='o'?o.qty:fmt(o)}`);
+  const msg=['*New order - Umar Store*',name?'Name: '+name:'',''].filter((x,i)=>x||i===2).join('\n')+'\n'+lines.join('\n')+(note?'\n\nNote: '+note:'');
+  location.href='https://wa.me/'+SHOP_PHONE+'?text='+encodeURIComponent(msg);
+});
+renderChips();refresh();
+</script>
+</body>
+</html>
